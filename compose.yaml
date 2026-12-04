@@ -3,6 +3,7 @@ services:
     build: .
     image: drop:local
     container_name: drop
+    init: true
     restart: unless-stopped
     ports:
       - "8300:8300"
@@ -14,3 +15,7 @@ services:
       DEFAULT_TTL_S: "604800"
       MAX_TTL_S: "2592000"
     mem_limit: 256m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
